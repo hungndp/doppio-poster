@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Doppio poster — 1200x675</title>
 <style>
+  /* ---------- fonts & reset ---------- */
   @font-face {
     font-family: 'Outfit';
     src: url('fonts/Outfit-Variable.woff2') format('woff2');
@@ -12,6 +13,8 @@
     font-display: swap;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* ---------- page background & glow ---------- */
   body {
     width: 1200px; height: 675px;
     background: linear-gradient(125deg, #1D1429 0%, #2A1C40 52%, #3A2340 100%);
@@ -27,20 +30,26 @@
   .glow2 { position: absolute; width: 420px; height: 420px; border-radius: 50%;
     background: radial-gradient(circle, rgba(244,164,126,.22) 0%, rgba(244,164,126,0) 68%);
     bottom: -160px; left: -120px; }
+
+  /* ---------- layout ---------- */
   .wrap { position: relative; display: flex; width: 1200px; height: 675px; padding: 44px 56px 40px; gap: 48px; }
+
+  /* ---------- left column: logo, headline, facts ---------- */
   .left { width: 620px; display: flex; flex-direction: column; }
   .logo { width: 300px; height: auto; display: block; }
   h1 { font-weight: 700; font-size: 74px; line-height: 1.02; letter-spacing: -1px; margin-top: 34px; }
   h1 .coral { color: #F0664A; }
   .sub { font-weight: 600; font-size: 27px; line-height: 1.3; color: #F4A47E; margin-top: 18px; }
-  .facts { margin-top: 26px; display: flex; flex-direction: column; gap: 13px; }
+  .facts { margin-top: 28px; display: flex; flex-direction: column; gap: 16px; }
   .fact { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 23px; line-height: 1.25; }
   .dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: #F0664A; }
   .dot.peach { background: #F4A47E; }
+
+  /* ---------- right column: meeting-notes card ---------- */
   .right { flex: 1; display: flex; flex-direction: column; justify-content: center; }
   .card {
     background: #F3EEE9; color: #3B2C56; border-radius: 22px;
-    padding: 26px 28px 24px; box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    padding: 26px 28px 24px; box-shadow: 0 30px 72px rgba(0,0,0,.55), 0 6px 18px rgba(0,0,0,.35);
     transform: rotate(1.5deg);
   }
   .card h2 { font-weight: 700; font-size: 26px; display: flex; justify-content: space-between; align-items: center; }
@@ -56,9 +65,11 @@
   .card .ask em { color: #F0664A; font-style: normal; font-weight: 700; }
   .under-card { margin-top: 22px; text-align: center; font-weight: 700; font-size: 22px; color: #F3EEE9; }
   .under-card span { color: #F4A47E; }
+
+  /* ---------- footer ---------- */
   .foot { position: absolute; left: 56px; right: 56px; bottom: 30px;
     display: flex; justify-content: space-between; align-items: center;
-    border-top: 1px solid rgba(243,238,233,.25); padding-top: 16px;
+    border-top: 2px solid rgba(240,102,74,.55); padding-top: 16px;
     font-weight: 600; font-size: 19px; color: rgba(243,238,233,.85); }
   .foot b { color: #F3EEE9; font-weight: 700; }
 </style>
@@ -67,7 +78,7 @@
   <div class="glow1"></div>
   <div class="glow2"></div>
   <div class="wrap">
-    <div class="left">
+    <main class="left">
       <!-- Official Doppio logo, unaltered except #3B2C56 -> #F3EEE9 for the dark background, as the brief requires -->
       <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 100"><defs><clipPath id="y"><circle cx="42" cy="46" r="26"/></clipPath></defs><circle cx="42" cy="46" r="26" fill="#F3EEE9"/><circle cx="62" cy="58" r="22" fill="#F0664A"/><circle cx="62" cy="58" r="22" fill="#F4A47E" clip-path="url(#y)"/><text x="100" y="68" font-family="Outfit" font-weight="700" font-size="50" fill="#F3EEE9">Dop<tspan fill="#F0664A">p</tspan>io</text></svg>
       <h1>Never take<br>meeting notes<br><span class="coral">again.</span></h1>
@@ -77,8 +88,8 @@
         <div class="fact"><span class="dot peach"></span>No bot joins your call. Your audio is never stored.</div>
         <div class="fact"><span class="dot"></span>Free 2 hours a month. No card required.</div>
       </div>
-    </div>
-    <div class="right">
+    </main>
+    <aside class="right">
       <div class="card">
         <h2>Meeting notes, done <span class="pill">LIVE</span></h2>
         <div class="row"><div class="ico">✓</div><div><b>Summary &amp; action items</b><span>Ready right after the meeting — with speaker labels.</span></div></div>
@@ -86,7 +97,7 @@
         <div class="ask">“What did we decide on pricing?” — <em>answered in seconds.</em></div>
       </div>
       <p class="under-card">Your notes write themselves. <span>Try it free.</span></p>
-    </div>
+    </aside>
   </div>
   <div class="foot"><span><b>heydoppio.com</b> &nbsp;·&nbsp; AI note taker in 60+ languages</span><span>No bot joins. Audio never stored.</span></div>
 </body>
